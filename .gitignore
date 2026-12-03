@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+.backup-v1/
+*.log
+.env*
+
+# Leftovers from the first single-file version (kept locally, not part of the site)
+/portfolio.jsx
+/*.png
+/*.jpg
