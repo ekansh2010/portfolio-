@@ -9,3 +9,6 @@ dist/
 /portfolio.jsx
 /*.png
 /*.jpg
+
+.vercel
+.env*

@@ -8,6 +8,8 @@ export function CountUp({ value, prefix = "", suffix = "", duration = 1.4 }) {
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
   const [n, setN] = useState(0);
+  const decimals = Number.isInteger(value) ? 0 : (String(value).split(".")[1] || "").length;
+  const scale = 10 ** decimals;
   useEffect(() => {
     if (!inView) return;
     if (reduce) { setN(value); return; }
@@ -15,14 +17,14 @@ export function CountUp({ value, prefix = "", suffix = "", duration = 1.4 }) {
     const t0 = performance.now();
     const tick = now => {
       const t = Math.min(1, (now - t0) / (duration * 1000));
-      setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
+      setN(Math.round(value * scale * (1 - Math.pow(1 - t, 3))) / scale);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     const done = setTimeout(() => setN(value), duration * 1000 + 300);
     return () => { cancelAnimationFrame(raf); clearTimeout(done); };
   }, [inView, value, duration, reduce]);
-  return <span ref={ref}>{prefix}{n.toLocaleString("en-IN")}{suffix}</span>;
+  return <span ref={ref}>{prefix}{n.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}</span>;
 }
 
 export function Stagger({ children, className, style, as = "div", amount = 0.15 }) {

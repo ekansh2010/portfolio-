@@ -8,8 +8,8 @@ const S = SECTIONS[0];
 // The player's status window. Every stat is a real count, and its "+" takes you to the proof.
 const STATS = [
   { k: "Projects", v: TOTALS.projects, go: 2, note: "Gates on floor B3" },
-  { k: "Commits", v: TOTALS.commits, go: 2, note: "Across the public repos" },
-  { k: "Tests", v: TOTALS.tests, go: 2, note: "Eerie Echoes suite" },
+  { k: "Commits", v: TOTALS.commits, go: 2, note: "Across the listed projects" },
+  { k: "Tests", v: TOTALS.tests, go: 2, note: "Automated, across the projects" },
   { k: "Live apps", v: TOTALS.live, go: 2, note: "On the open web" },
   { k: "Internships", v: TOTALS.internships, go: 3, note: "Quest log, B4" },
   { k: "Certificates", v: TOTALS.certificates, go: 4, note: "Inventory, B5" },

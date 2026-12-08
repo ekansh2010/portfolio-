@@ -11,8 +11,8 @@ export const PROFILE = {
   degree: "B.Tech, Computer Science (AI & ML)",
   years: "2023 – 2027",
   email: "ekansh.singh20105@gmail.com",
-  phone: "+91 70171 26024",
-  phoneHref: "tel:+917017126024",
+  phone: "+91 74538 26026",
+  phoneHref: "tel:+917453826026",
   github: "https://github.com/ekansh2010",
   linkedin: "https://linkedin.com/in/ekansh-singh-005887289",
   resume: "/Ekansh_Singh_Resume.pdf",
@@ -44,13 +44,14 @@ export const RANKS = {
 export const PROJECTS = [
   {
     slug: "phantom-veil",
-    commits: 12,
+    commits: 14,
+    tests: 184, // 160 API + 24 UI
     title: "Phantom Veil",
     rank: "S",
     year: "2026",
     kind: "Full-stack web app",
     oneLine: "A horror film catalogue with search, watchlists, accounts and an admin console.",
-    live: "https://phantom-veil-omega.vercel.app",
+    live: "https://phantom-veil-haunts.vercel.app",
     source: "https://github.com/ekansh2010/phantom-veil-haunts",
     image: "/phantomveil-preview.png",
     stack: ["React 18", "TypeScript", "Express", "MongoDB", "Vitest"],
@@ -58,7 +59,7 @@ export const PROJECTS = [
       { value: 1000, prefix: "≈ ", label: "Horror titles imported from TMDB (about)" },
       { value: 29, label: "REST endpoints" },
       { value: 5, label: "Sub-genre collections" },
-      { value: 12, label: "Commits" },
+      { value: 14, label: "Commits" },
     ],
     brief:
       "A catalogue site for horror films and shows. The first version called a Supabase project that no longer existed, so every login, profile and watchlist call failed. I rebuilt the backend on MongoDB and moved the catalogue to TMDB.",
@@ -73,7 +74,8 @@ export const PROJECTS = [
   },
   {
     slug: "eerie-echoes",
-    commits: 23,
+    commits: 27,
+    tests: 331, // 325 API + 6 UI
     title: "Eerie Echoes",
     rank: "S",
     year: "2026",
@@ -84,10 +86,10 @@ export const PROJECTS = [
     image: "/eerie-preview.png",
     stack: ["React 18", "TypeScript", "Express 5", "MongoDB", "Pollinations AI"],
     metrics: [
-      { value: 315, label: "Automated tests (308 API + 7 UI)" },
+      { value: 331, label: "Automated tests (325 API + 6 UI)" },
       { value: 29, label: "ESLint errors fixed with real types" },
       { value: 12, label: "bcrypt cost factor (raised from 10)" },
-      { value: 23, label: "Commits" },
+      { value: 27, label: "Commits" },
     ],
     brief:
       "Readers publish and listen to short horror stories. Each story gets a cover generated through the Pollinations AI API. Most of the work went into making it safe to run publicly.",
@@ -96,13 +98,13 @@ export const PROJECTS = [
       "Tokens are stored as SHA-256 hashes, and a reset revokes every existing session.",
       "File uploads are checked by magic bytes, capped at 4 MB, and served with a sandboxing CSP.",
       "Fixed a seeder that deleted all stories on boot, and made likes atomic so counts can't drift.",
-      "Wrote 315 tests with Vitest, Supertest and an in-memory MongoDB.",
+      "Wrote 331 tests with Vitest, Supertest and an in-memory MongoDB.",
     ],
     flow: ["React + TanStack Query", "Express 5 API", "JWT + rate limits", "MongoDB", "Pollinations AI"],
   },
   {
     slug: "helen",
-    commits: 15,
+    commits: 18,
     title: "Helen",
     rank: "A",
     year: "2025",
@@ -115,8 +117,8 @@ export const PROJECTS = [
     metrics: [
       { value: 3, label: "Spoken languages (Hindi, English, Hinglish)" },
       { value: 2, label: "Live tool APIs (weather, web search)" },
-      { value: 2, label: "Runtimes (Python agent + Next.js client)" },
-      { value: 15, label: "Commits" },
+      { value: 3.1, suffix: " s", label: "Typical reply time (down from 12 s)" },
+      { value: 18, label: "Commits" },
     ],
     brief:
       "A voice-to-voice assistant. The agent runs on LiveKit Agents with LLM tool calling. The client is a Next.js dashboard that shows when Helen is listening, thinking or speaking.",
@@ -125,60 +127,93 @@ export const PROJECTS = [
       "Tools for weather, Google web search, local time by location, and opening Windows apps.",
       "Long-term memory through Mem0, so context survives restarts.",
       "Background folder indexing with cache invalidation for instant file lookups.",
+      "Found why replies slowed down over a chat: audio now goes to Gemini only while you speak. Typical reply time fell from 12 s to 3.1 s, and missed replies from 5 in 16 to 0.",
     ],
     flow: ["Microphone", "LiveKit room", "Python agent", "Tool calls", "Voice reply"],
   },
   {
     slug: "aurolis",
-    commits: null, // private repo
+    commits: 11, // private repo
+    tests: 224, // 157 API + 67 UI
     title: "Aurolis",
     rank: "B",
     year: "2026",
-    kind: "Music streaming web app",
-    oneLine: "A music streaming app with mood-based discovery, song uploads and a custom audio player.",
-    live: null,
+    kind: "Mood-driven music streaming app",
+    oneLine: "A music player where you draw a path across a mood map and get a setlist that travels from one feeling to the next.",
+    live: "https://aurolis-flow.vercel.app",
     source: null,
     image: "/aurolis-preview.png",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
+    stack: ["React 18", "TypeScript", "Express 5", "MongoDB", "Tailwind CSS"],
     metrics: [
-      { value: 5, label: "Tools in the stack" },
-      { value: 4, label: "Core features" },
+      { value: 1073, label: "Playable songs from Jamendo and iTunes" },
+      { value: 224, label: "Automated tests (157 API + 67 UI)" },
+      { value: 7, label: "Moods on the map" },
+      { value: 11, label: "Commits" },
     ],
     brief:
-      "A full-stack music streaming web app. Listeners browse by mood, upload their own songs, and play everything through a custom audio player, with Supabase as the backend.",
+      "A full-stack music app built around mood. Instead of picking a playlist, you drag a line from, say, melancholic to happy, and Aurolis builds a setlist that moves along that path.",
     built: [
-      "Mood-based playlist discovery.",
-      "A song upload flow in a modal, with uploads stored in Supabase.",
-      "Custom React hooks for audio playback: play, pause, seek and queue.",
-      "Real-time database integration through Supabase.",
+      "Mood Map: songs are placed on a calm–energetic, heavy–bright plane; a drawn path is sampled and turned into a setlist with no repeats and no same-artist runs.",
+      "Queue with play next, reorder and one-click radio, plus a full-screen player with a ring scrubber.",
+      "Sleep timer that fades out gently, Ctrl+K search and commands, and full keyboard control.",
+      "The queue, song, position and volume survive a reload; a listening 'aura' card can be saved as an image.",
+      "Express 5 API on MongoDB with JWT auth and rate limits, deployed on Vercel.",
     ],
-    flow: ["Next.js UI", "Audio hooks", "Supabase API", "Postgres + storage"],
+    flow: ["Mood path", "Setlist builder", "React player", "Express API", "MongoDB"],
   },
   {
     slug: "aniplanet",
-    commits: null, // private repo
+    commits: 18, // private repo
+    tests: 165,
     title: "AniPlanet",
     rank: "B",
     year: "2026",
-    kind: "Anime streaming platform",
-    oneLine: "An anime streaming and discovery site with episode bookmarks, genre and season filters, and watchlists.",
-    live: null,
+    kind: "Anime discovery platform",
+    oneLine: "An anime discovery site with live data from MyAnimeList, AniList and Kitsu, official free episodes and watchlists.",
+    live: "https://aniplanet.vercel.app",
     source: null,
     image: "/aniplanet-preview.png",
-    stack: ["React 18", "TypeScript", "Node.js", "Express", "Tailwind CSS"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "MongoDB", "Tailwind CSS"],
     metrics: [
-      { value: 5, label: "Tools in the stack" },
-      { value: 4, label: "Core features" },
+      { value: 3, label: "Live data sources (MyAnimeList, AniList, Kitsu)" },
+      { value: 165, label: "Automated tests" },
+      { value: 18, label: "Commits" },
     ],
     brief:
-      "A full-stack anime streaming and discovery platform: a React front end over a Node.js and Express REST API, with responsive, animated UI.",
+      "A cinematic, Japanese-inspired anime catalogue. A daily import fills MongoDB from MyAnimeList, and when the library runs short the API tops results up live from AniList and Kitsu.",
     built: [
-      "HD video playback with an episode picker.",
-      "Episode bookmarking, so viewers can pick up where they left off.",
-      "Search plus genre and season filters.",
-      "Personal watchlists for each user.",
+      "Search and filters by genre, type, status, year and season, with an airing schedule.",
+      "Free official episodes from Muse Asia and GUNDAM CHANNEL play in the site; other titles link to legal streams.",
+      "Watchlists, recently watched, watch-party links and Ami, a chat helper that recommends from the catalogue.",
+      "bcrypt + JWT logins, rate limiting, Zod validation and an admin role.",
     ],
-    flow: ["React SPA", "REST API", "Express services", "Catalogue + watchlists"],
+    flow: ["Jikan import", "MongoDB library", "Next.js API routes", "AniList / Kitsu top-up", "React UI"],
+  },
+  {
+    slug: "purrfect-match",
+    title: "Purrfect Match",
+    rank: "B",
+    year: "2025",
+    kind: "Pet adoption platform",
+    oneLine: "A pet adoption site where people adopt and admins manage pets, vaccines and adoption requests.",
+    live: null,
+    source: null,
+    image: null,
+    stack: ["Next.js", "React", "Express", "MySQL", "Tailwind CSS"],
+    metrics: [
+      { value: 25, label: "REST endpoints" },
+      { value: 7, label: "MySQL tables" },
+      { value: 12, label: "Pages (public, auth and dashboards)" },
+    ],
+    brief:
+      "A full-stack adoption platform. Visitors browse pets and start an adoption; admins review requests, keep vaccine records and follow adoption status on charts.",
+    built: [
+      "Express API on MySQL for pets, users, vaccines and adoption requests, with JWT auth and bcrypt passwords.",
+      "Input checks with express-validator and photo uploads through Multer.",
+      "Admin dashboard with adoption-status charts (Chart.js) and a notifications page.",
+      "Separate dashboards for donors and NGOs, plus profile editing.",
+    ],
+    flow: ["Pet listing", "Adoption request", "Express API", "MySQL", "Admin review"],
   },
   {
     slug: "foot-ulcer-detection",
@@ -207,8 +242,37 @@ export const PROJECTS = [
     flow: ["Foot image", "Augmentation", "ResNet50", "Classifier head", "Ulcer / healthy"],
   },
   {
-    slug: "outpro",
+    slug: "flood-risk",
     commits: 1,
+    tests: 7,
+    title: "Flood Risk Prediction",
+    rank: "B",
+    year: "2026",
+    kind: "Data audit + explainable risk model",
+    oneLine: "I rebuilt my old 99%-accuracy flood model, showed why that score was misleading, and replaced it with an explainable risk scorer.",
+    live: null,
+    source: "https://github.com/ekansh2010/Flood-prediction-model",
+    image: "/flood-preview.png",
+    stack: ["Python", "scikit-learn", "pandas", "Gemini"],
+    metrics: [
+      { value: 50000, label: "Rows audited" },
+      { value: 5, label: "Models compared with 5-fold CV" },
+      { value: 36, suffix: "×", label: "Lower error from one engineered feature" },
+      { value: 7, label: "Automated tests" },
+    ],
+    brief:
+      "The first version was a Keras network that reported about 99% accuracy. The rebuild found that the test set had also been used for validation, and that in every row of the dataset the target equals exactly 0.005 × the sum of the 20 factors. So the honest model is a linear one, and the real work is explaining the score.",
+    built: [
+      "Data audit that checks the file's SHA-256 and finds the exact formula behind the target.",
+      "Fair comparison of a baseline, gradient boosting, an MLP and linear regression, with a 10,000-row test set used only once.",
+      "Risk scorer that shows each factor's exact effect, gives Low / Moderate / High bands, and returns a range when some inputs are missing.",
+      "Optional Gemini briefing that explains the computed numbers in plain English without inventing data.",
+    ],
+    flow: ["Raw CSV", "Audit", "Cross-validation", "Linear scorer", "Risk band + briefing"],
+  },
+  {
+    slug: "outpro",
+    commits: 2,
     title: "Outpro.India",
     rank: "B",
     year: "2026",
@@ -217,16 +281,18 @@ export const PROJECTS = [
     live: null,
     source: "https://github.com/ekansh2010/Outpro",
     image: null,
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
     metrics: [
-      { value: 6, label: "Pages shipped" },
-      { value: 2, label: "Routes stubbed for later (Blog, Careers)" },
+      { value: 8, label: "Sections (incl. Blog and Careers)" },
+      { value: 5, label: "Service lines, each with a detail page" },
       { value: 3, label: "Typefaces, self-hosted at build" },
     ],
     brief:
       "A corporate site for Outpro. Instead of a generic template, the design centres on an 'Engagement Ledger' panel that shows the client's actual operating metrics.",
     built: [
-      "Home, About, Services, Portfolio, Testimonials and Contact pages, statically generated.",
+      "Home, About, Services, Portfolio, Testimonials, Blog, Careers and Contact, statically generated, with detail pages for services, case studies, posts and roles.",
+      "Contact form validated on the server and sent to HubSpot and/or a webhook.",
+      "Per-page SEO metadata, a generated sitemap.xml and robots.txt, and Google Analytics 4 behind one environment variable.",
       "Custom design tokens rather than default Tailwind colours.",
       "Docs for architecture, database schema, user manual and maintenance.",
     ],
@@ -234,7 +300,7 @@ export const PROJECTS = [
   },
   {
     slug: "quickhire",
-    commits: 3,
+    commits: 4,
     title: "QuickHire",
     rank: "C",
     year: "2026",
@@ -274,11 +340,11 @@ export const EXPERIENCE = [
   {
     org: "Unlox",
     role: "Web Development Intern",
-    when: "Dates TBC", // résumé has "[Add dates]"; fill in
+    when: "Apr – Jul 2026",
     type: "Internship",
     objectives: [
       "Built full-stack apps with React, Node.js, Express and MongoDB: REST APIs, CRUD, auth and responsive UI.",
-      "Shipped QuickHire, a job portal with JWT auth, search, filters and application management.",
+      "Shipped QuickHire, a job board with instant search, category filters and an apply flow.",
       "Built a Dynamic Resume Builder with live preview and saved data.",
     ],
     gained: ["React", "Express", "MongoDB", "JWT"],
@@ -324,7 +390,7 @@ const ALIASES = {
   React: ["React 18", "React"],
   TensorFlow: ["TensorFlow", "Keras"],
   Express: ["Express", "Express 5"],
-  "Next.js": ["Next.js", "Next.js 15"],
+  "Next.js": ["Next.js", "Next.js 15", "Next.js 16"],
   "Node.js": ["Node.js"],
 };
 export function projectsUsing(tool) {
@@ -338,14 +404,14 @@ export const TOOL_EVIDENCE = {
   PyTorch: "Real-time Sudoku solver (on GitHub)",
   Docker: "Eerie Echoes ships as one container",
   Git: "Every repo",
-  Vercel: "Phantom Veil, Eerie Echoes",
+  Vercel: "Phantom Veil, Eerie Echoes, Aurolis, AniPlanet",
 };
 
 export const TOTALS = {
   projects: PROJECTS.length,
   live: PROJECTS.filter(p => p.live).length,
   commits: PROJECTS.reduce((n, p) => n + (p.commits || 0), 0),
-  tests: 315,
+  tests: PROJECTS.reduce((n, p) => n + (p.tests || 0), 0),
   internships: 2,
   certificates: CERTIFICATES.length,
 };
@@ -354,7 +420,7 @@ export const TOTALS = {
 
 // Intro paragraph that lights up word by word. *word* = serif italic accent.
 export const INTRO =
-  "I build software that *listens,* *sees* and *ships.* A voice assistant that answers in real time, a ResNet50 model that screens foot ulcers at 90% accuracy, and full-stack apps with 315 tests behind them. This summer I wrote production C++ at Hughes Systique.";
+  "I build software that *listens,* *sees* and *ships.* A voice assistant that answers in real time, a ResNet50 foot-ulcer classifier with 90% validation accuracy, and full-stack apps with 900+ tests behind them. This summer I wrote production C++ at Hughes Systique.";
 
 export const FACTS = [
   { k: "Now", v: "Final-year B.Tech, CSE (AI & ML), VIT Bhopal" },
@@ -365,11 +431,11 @@ export const FACTS = [
 
 // "By the numbers": every value is sourced above (projects, GitHub, résumé).
 export const NUMBERS = [
-  { v: "315", l: "automated tests written for Eerie Echoes" },
+  { v: "331", l: "automated tests written for Eerie Echoes" },
   { v: "~1,000", l: "horror titles imported from TMDB into Phantom Veil" },
   { v: "29", l: "REST endpoints in the Phantom Veil API" },
   { v: "90%", l: "validation accuracy on the foot ulcer classifier" },
-  { v: "2", l: "apps live on the open web right now" },
+  { v: "4", l: "apps live on the open web right now" },
   { v: "5", l: "certifications, from Oracle to Stanford Online" },
 ];
 
@@ -382,7 +448,7 @@ export const EXPERIENCE_STATS = {
   ],
   Unlox: [
     { v: "2", l: "Apps shipped (QuickHire, Resume Builder)" },
-    { v: "JWT", l: "Auth on the job portal" },
+    { v: "3", l: "Routes in the job board" },
     { v: "4", l: "Reusable React components" },
   ],
 };
